@@ -1,0 +1,130 @@
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title mb-0">
+          {{ isEditMode ? 'Edit Task' : 'Create New Task' }}
+        </h3>
+      </div>
+
+      <div class="card-body">
+        <!-- Error Message -->
+        <div *ngIf="error" class="alert alert-danger" role="alert">
+          {{ error }}
+        </div>
+
+        <!-- Loading Spinner -->
+        <div *ngIf="loading" class="text-center">
+          <div class="spinner-border" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <form *ngIf="!loading" [formGroup]="taskForm" (ngSubmit)="onSubmit()" novalidate>
+          <!-- Title -->
+          <div class="mb-3">
+            <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              id="title"
+              formControlName="title"
+              placeholder="Enter task title"
+              [class.is-invalid]="taskForm.get('title')?.invalid && taskForm.get('title')?.touched"
+            >
+            <div class="invalid-feedback" *ngIf="getFieldError('title')">
+              {{ getFieldError('title') }}
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea
+              class="form-control"
+              id="description"
+              formControlName="description"
+              rows="3"
+              placeholder="Enter task description (optional)"
+            ></textarea>
+            <div class="form-text">Maximum 1000 characters</div>
+          </div>
+
+          <!-- Status and Priority Row -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
+              <select
+                class="form-select"
+                id="status"
+                formControlName="status"
+                [class.is-invalid]="taskForm.get('status')?.invalid && taskForm.get('status')?.touched"
+              >
+                <option value="Pending">Pending</option>
+                <option value="InProgress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+              <div class="invalid-feedback" *ngIf="getFieldError('status')">
+                {{ getFieldError('status') }}
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label for="priority" class="form-label">Priority <span class="text-danger">*</span></label>
+              <select
+                class="form-select"
+                id="priority"
+                formControlName="priority"
+                [class.is-invalid]="taskForm.get('priority')?.invalid && taskForm.get('priority')?.touched"
+              >
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+              </select>
+              <div class="invalid-feedback" *ngIf="getFieldError('priority')">
+                {{ getFieldError('priority') }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Due Date -->
+          <div class="mb-3">
+            <label for="dueDate" class="form-label">Due Date <span class="text-danger">*</span></label>
+            <input
+              type="date"
+              class="form-control"
+              id="dueDate"
+              formControlName="dueDate"
+              [class.is-invalid]="taskForm.get('dueDate')?.invalid && taskForm.get('dueDate')?.touched"
+            >
+            <div class="invalid-feedback" *ngIf="getFieldError('dueDate')">
+              {{ getFieldError('dueDate') }}
+            </div>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="d-flex gap-2">
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="saving"
+            >
+              <span *ngIf="saving" class="spinner-border spinner-border-sm me-2" role="status"></span>
+              {{ saving ? 'Saving...' : (isEditMode ? 'Update Task' : 'Create Task') }}
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-secondary"
+              (click)="onCancel()"
+              [disabled]="saving"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
